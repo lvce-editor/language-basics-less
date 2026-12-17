@@ -10,10 +10,7 @@ const REPO = 'https://github.com/atom/atom'
 const COMMIT = '1c3bd35ce238dc0491def9e1780d04748d8e18af'
 
 const getTestName = (line) => {
-  return (
-    'atom-' +
-    line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-')
-  )
+  return 'atom-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-')
 }
 
 const getAllTests = async (folder) => {
@@ -35,10 +32,7 @@ const getAllTests = async (folder) => {
 
 const writeTestFiles = async (allTests) => {
   for (const test of allTests) {
-    await writeFile(
-      `${root}/test/cases/${test.testName}.less`,
-      test.testContent,
-    )
+    await writeFile(`${root}/test/cases/${test.testName}.less`, test.testContent)
   }
 }
 

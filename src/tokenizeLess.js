@@ -140,7 +140,7 @@ export const tokenizeLine = (line, lineState) => {
   let tokens = []
   let token = TokenType.None
   let state = lineState.state
-  const stack = lineState.stack
+  const stack = [...lineState.stack]
   while (index < line.length) {
     const part = line.slice(index)
     switch (state) {
